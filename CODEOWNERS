@@ -17,12 +17,26 @@ docker-compose*.yml @julienpetitcolboc
 app.json @julienpetitcolboc
 app.config.* @julienpetitcolboc
 vitest.config.* @julienpetitcolboc
+eas.json @julienpetitcolboc
+metro.config.* @julienpetitcolboc
+babel.config.* @julienpetitcolboc
+.easignore @julienpetitcolboc
 tsup.config.ts @julienpetitcolboc
 /apps/mobile/ios/ @julienpetitcolboc
 /apps/server/drizzle/ @julienpetitcolboc
 /apps/server/drizzle.config.ts @julienpetitcolboc
 /apps/server/src/db/ @julienpetitcolboc
+# Health data contract: collected types and schemas, routes that receive or expose measurements,
+# and the mobile code that reads, sends or logs them. Pure calculation code stays outside.
+/packages/shared/src/health/ @julienpetitcolboc
+/apps/server/src/routes/ @julienpetitcolboc
+/apps/mobile/src/health/ @julienpetitcolboc
 # Everything that touches authentication, wherever it lives
 auth/ @julienpetitcolboc
 *auth*.ts @julienpetitcolboc
 *auth*.tsx @julienpetitcolboc
+*session* @julienpetitcolboc
+*token* @julienpetitcolboc
+*jwt* @julienpetitcolboc
+*login* @julienpetitcolboc
+*keychain* @julienpetitcolboc

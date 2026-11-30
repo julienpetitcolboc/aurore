@@ -1,6 +1,7 @@
-import type { HealthCheck } from '@aurore/shared';
 import { Hono } from 'hono';
+import { healthRoutes } from './routes/health';
 
 export const app = new Hono();
 
-app.get('/api/health', (c) => c.json<HealthCheck>({ status: 'ok' }));
+// Routes that receive or expose measurements live in src/routes (protected area, see AGENTS.md).
+app.route('/', healthRoutes);

@@ -8,7 +8,7 @@ pnpm monorepo, Node 24, TypeScript everywhere.
 
 - `apps/server`: HTTP API with Hono, PostgreSQL through Drizzle (`src/db`, migrations in `drizzle/`), built with tsup.
 - `apps/mobile`: Expo (React Native), iOS only, development build (`expo-dev-client`).
-- `packages/shared`: types and Zod schemas shared by both (`healthSampleSchema`, `HealthCheck`). Consumed as TypeScript source.
+- `packages/shared`: types and Zod schemas shared by both (`src/health`: collected types and measurement schemas; `HealthCheck`). Consumed as TypeScript source.
 
 ## Commands
 
@@ -40,9 +40,18 @@ No real health data is ever committed: no exports, screenshots, logs or database
 - A PR changes at most 400 lines, tests excluded.
 - A database migration is never edited once merged; add a new one.
 
+## Health data contract
+
+Anything that decides what data is collected, or that sends, receives, stores or logs measurements, goes through three folders, which are protected: `packages/shared/src/health/` (collected types and measurement schemas), `apps/server/src/routes/` (routes that receive or expose measurements; storage is `apps/server/src/db/` and `apps/server/drizzle/`) and `apps/mobile/src/health/` (HealthKit reading, sending and logging). Every new type of collected data, and every sending or logging of measurements, passes through these folders. Pure calculation code (scores, trends) lives outside them and can change without the owner's approval.
+
 ## Protected areas (owner approval required)
 
-`.github/`, `CODEOWNERS`, `AGENTS.md`, `renovate.json`, `Dockerfile*`, every `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `.npmrc`, `tsconfig.base.json`, `eslint.config.mjs`, `app.json` and `app.config.*`, `vitest.config.*`, `tsup.config.ts`, `apps/mobile/ios/`, `apps/server/drizzle/` and `apps/server/src/db/` (database schema and migrations), and anything that touches authentication (an `auth/` folder or a file with `auth` in its name).
+Same list as `CODEOWNERS`:
+
+- Project files: `.github/`, `CODEOWNERS`, `AGENTS.md`, `renovate.json`, `.nvmrc`, `.npmrc`, `.gitignore`, `.env.example`, `eslint.config.mjs`, `tsconfig.base.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, every `package.json`, `vitest.config.*`, `tsup.config.ts`.
+- Build and deployment: `Dockerfile*`, `docker-compose*.yml`, `app.json`, `app.config.*`, `eas.json`, `metro.config.*`, `babel.config.*`, `.easignore`, `apps/mobile/ios/`.
+- Data: `apps/server/drizzle/`, `apps/server/drizzle.config.ts`, `apps/server/src/db/` and the three health folders above.
+- Authentication: an `auth/` folder or any file whose name contains `auth`, `session`, `token`, `jwt`, `login` or `keychain`.
 
 ## Secrets
 
@@ -50,7 +59,7 @@ Never read or commit `.env`, signing keys or provisioning profiles. `.env.exampl
 
 ## Merging
 
-Branch protection is on `main`: PR required, checks `ci`, `guards` and `review` (a check run posted on the latest commit by the repository's GitHub App) must pass, and a PR touching a protected path needs the owner's approval. Squash merge only; a green PR outside protected paths merges automatically.
+Once branch protection is set up on `main` (it is applied after this repository's setup PR is merged): PR required, checks `ci`, `guards` and `review` (a check run posted on the latest commit by the repository's GitHub App) must pass, and a PR touching a protected path needs the owner's approval. Squash merge only; a green PR outside protected paths merges automatically.
 
 ## Deployment
 
