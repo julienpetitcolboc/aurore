@@ -64,3 +64,4 @@ Once branch protection is set up on `main` (it is applied after this repository'
 ## Deployment
 
 None yet: the server will be deployed on the owner's Coolify (PostgreSQL there too) with its first server ticket. Production URL: none. Preview per PR: none. Smoke test: to add with the deployment.
+
