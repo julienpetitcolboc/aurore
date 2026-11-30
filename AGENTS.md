@@ -19,8 +19,8 @@ pnpm lint          # eslint
 pnpm test          # vitest in every package
 pnpm build         # server bundle in apps/server/dist
 pnpm check         # all of the above
-pnpm --filter @fitness-coach/server dev          # needs DATABASE_URL (see .env.example)
-pnpm --filter @fitness-coach/server db:generate  # new migration after a schema change
+pnpm --filter @aurore/server dev          # needs DATABASE_URL (see .env.example)
+pnpm --filter @aurore/server db:generate  # new migration after a schema change
 ```
 
 ## The iOS app cannot be built by agents

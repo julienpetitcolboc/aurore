@@ -1,5 +1,5 @@
 {
-  "name": "fitness-coach",
+  "name": "aurore",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
     "test": "pnpm -r test",
-    "build": "pnpm --filter @fitness-coach/server build",
+    "build": "pnpm --filter @aurore/server build",
     "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build"
   },
   "devDependencies": {

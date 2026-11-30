@@ -1,4 +1,4 @@
-import type { HealthCheck } from '@fitness-coach/shared';
+import type { HealthCheck } from '@aurore/shared';
 import { Hono } from 'hono';
 
 export const app = new Hono();

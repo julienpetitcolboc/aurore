@@ -1,5 +1,5 @@
 {
-  "name": "@fitness-coach/server",
+  "name": "@aurore/server",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,7 +12,7 @@
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
-    "@fitness-coach/shared": "workspace:*",
+    "@aurore/shared": "workspace:*",
     "@hono/node-server": "^1.0.0",
     "drizzle-orm": "^0.44.0",
     "hono": "^4.0.0",

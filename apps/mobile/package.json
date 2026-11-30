@@ -1,5 +1,5 @@
 {
-  "name": "@fitness-coach/mobile",
+  "name": "@aurore/mobile",
   "version": "0.0.0",
   "private": true,
   "main": "index.ts",
@@ -10,7 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fitness-coach/shared": "workspace:*",
+    "@aurore/shared": "workspace:*",
     "expo": "~58.1.0",
     "expo-dev-client": "~58.0.0",
     "expo-status-bar": "~58.0.5",

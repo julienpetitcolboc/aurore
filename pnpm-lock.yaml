@@ -26,7 +26,7 @@ importers:
 
   apps/mobile:
     dependencies:
-      '@fitness-coach/shared':
+      '@aurore/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       expo:
@@ -54,7 +54,7 @@ importers:
 
   apps/server:
     dependencies:
-      '@fitness-coach/shared':
+      '@aurore/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       '@hono/node-server':
