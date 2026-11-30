@@ -42,7 +42,7 @@ No real health data is ever committed: no exports, screenshots, logs or database
 
 ## Health data contract
 
-Anything that decides what data is collected, or that sends, receives, stores or logs measurements, goes through three folders, which are protected: `packages/shared/src/health/` (collected types and measurement schemas), `apps/server/src/routes/` (routes that receive or expose measurements; storage is `apps/server/src/db/` and `apps/server/drizzle/`) and `apps/mobile/src/health/` (HealthKit reading, sending and logging). Every new type of collected data, and every sending or logging of measurements, passes through these folders. Pure calculation code (scores, trends) lives outside them and can change without the owner's approval.
+Anything that decides what data is collected, or that sends, receives, stores or logs measurements, goes through three folders, which are protected: `packages/shared/src/health/` (collected types and measurement schemas), `apps/server/src/routes/` and the two files that attach them, `apps/server/src/app.ts` and `apps/server/src/index.ts` (routes that receive or expose measurements; storage is `apps/server/src/db/` and `apps/server/drizzle/`) and `apps/mobile/src/health/` (HealthKit reading, sending and logging). Every new type of collected data, and every sending or logging of measurements, passes through these folders. Pure calculation code (scores, trends) lives outside them and can change without the owner's approval.
 
 ## Protected areas (owner approval required)
 
@@ -50,7 +50,7 @@ Same list as `CODEOWNERS`:
 
 - Project files: `.github/`, `CODEOWNERS`, `AGENTS.md`, `renovate.json`, `.nvmrc`, `.npmrc`, `.gitignore`, `.env.example`, `eslint.config.mjs`, `tsconfig.base.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, every `package.json`, `vitest.config.*`, `tsup.config.ts`.
 - Build and deployment: `Dockerfile*`, `docker-compose*.yml`, `app.json`, `app.config.*`, `eas.json`, `metro.config.*`, `babel.config.*`, `.easignore`, `apps/mobile/ios/`.
-- Data: `apps/server/drizzle/`, `apps/server/drizzle.config.ts`, `apps/server/src/db/` and the three health folders above.
+- Data: `apps/server/drizzle/`, `apps/server/drizzle.config.ts`, `apps/server/src/db/`, `apps/server/src/app.ts`, `apps/server/src/index.ts` and the three health folders above.
 - Authentication: an `auth/` folder or any file whose name contains `auth`, `session`, `token`, `jwt`, `login` or `keychain`.
 
 ## Secrets
