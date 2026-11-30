@@ -1,0 +1,28 @@
+# Protected areas: the owner reviews every change here.
+/AGENTS.md @julienpetitcolboc
+/CODEOWNERS @julienpetitcolboc
+/.github/ @julienpetitcolboc
+/renovate.json @julienpetitcolboc
+/.npmrc @julienpetitcolboc
+/.nvmrc @julienpetitcolboc
+/.gitignore @julienpetitcolboc
+/.env.example @julienpetitcolboc
+/eslint.config.mjs @julienpetitcolboc
+/tsconfig.base.json @julienpetitcolboc
+/pnpm-workspace.yaml @julienpetitcolboc
+/pnpm-lock.yaml @julienpetitcolboc
+package.json @julienpetitcolboc
+Dockerfile* @julienpetitcolboc
+docker-compose*.yml @julienpetitcolboc
+app.json @julienpetitcolboc
+app.config.* @julienpetitcolboc
+vitest.config.* @julienpetitcolboc
+tsup.config.ts @julienpetitcolboc
+/apps/mobile/ios/ @julienpetitcolboc
+/apps/server/drizzle/ @julienpetitcolboc
+/apps/server/drizzle.config.ts @julienpetitcolboc
+/apps/server/src/db/ @julienpetitcolboc
+# Everything that touches authentication, wherever it lives
+auth/ @julienpetitcolboc
+*auth*.ts @julienpetitcolboc
+*auth*.tsx @julienpetitcolboc

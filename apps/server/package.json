@@ -1,0 +1,28 @@
+{
+  "name": "@fitness-coach/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@fitness-coach/shared": "workspace:*",
+    "@hono/node-server": "^1.0.0",
+    "drizzle-orm": "^0.44.0",
+    "hono": "^4.0.0",
+    "postgres": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "drizzle-kit": "^0.31.0",
+    "tsup": "^8.0.0",
+    "tsx": "^4.0.0",
+    "vitest": "^4.0.0"
+  }
+}
