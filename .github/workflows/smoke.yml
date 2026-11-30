@@ -1,0 +1,32 @@
+name: smoke
+
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  smoke:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Check production
+        env:
+          AURORE_PROD_URL: https://aurore.sliiz.com
+          AURORE_AUTH_TOKEN: ${{ secrets.AURORE_AUTH_TOKEN }}
+        run: bash tests/acceptance/3/prod.sh
+      - name: Open an incident issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --repo "${{ github.repository }}" \
+            --title "incident: smoke aurore.sliiz.com" \
+            --body "The production smoke failed. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}."

@@ -63,4 +63,7 @@ Once branch protection is set up on `main` (it is applied after this repository'
 
 ## Deployment
 
-None yet: the server will be deployed on the owner's Coolify (PostgreSQL there too) with its first server ticket. Production URL: none. Preview per PR: none. Smoke test: to add with the deployment.
+- Production: <https://aurore.sliiz.com>, on the owner's Coolify, built from the root `Dockerfile` (Node 24, server on port 3000). PostgreSQL is on Coolify too.
+- `AURORE_AUTH_TOKEN` is set in Coolify from the vault and read at request time; it protects every route except `/health` and `/api/health`. It is never committed; `.env.example` keeps an empty placeholder.
+- `.github/workflows/smoke.yml` runs after a successful `ci` on `main`, checks `/health` and `/api/me` with `tests/acceptance/3/prod.sh`, and opens an `incident:` issue on failure.
+- Preview per PR: none. The deployment itself is done after review, not from this repository.
