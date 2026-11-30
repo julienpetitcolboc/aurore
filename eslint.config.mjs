@@ -13,7 +13,7 @@ export default tseslint.config(
   // Measurements only leave or enter the app through the protected health folders (see AGENTS.md):
   // everywhere else, no logging and no network or process access.
   {
-    files: ['**/*.ts', '**/*.tsx'],
+    files: ['**/*.{ts,tsx,js,jsx,mjs,cjs,mts,cts}'],
     ignores: [
       'packages/shared/src/health/**',
       'apps/server/src/routes/**',
@@ -36,6 +36,13 @@ export default tseslint.config(
         { object: 'navigator', property: 'sendBeacon', message: 'Network access belongs in the protected health folders.' },
         { object: 'globalThis', property: 'fetch', message: 'Network access belongs in the protected health folders.' },
         { object: 'window', property: 'fetch', message: 'Network access belongs in the protected health folders.' },
+        { object: 'process', property: 'stdout', message: 'Output belongs in the protected health folders.' },
+        { object: 'process', property: 'stderr', message: 'Output belongs in the protected health folders.' },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        { selector: 'ImportExpression', message: 'Dynamic import() is only allowed in the protected health folders.' },
+        { selector: "CallExpression[callee.name='require']", message: 'require() is only allowed in the protected health folders.' },
       ],
       'no-restricted-imports': [
         'error',
