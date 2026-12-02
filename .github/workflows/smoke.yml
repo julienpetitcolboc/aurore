@@ -29,4 +29,7 @@ jobs:
           gh issue create \
             --repo "${{ github.repository }}" \
             --title "incident: smoke aurore.sliiz.com" \
-            --body "The production smoke failed. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}."
+            --body "The production smoke failed. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}.
+
+          ## Done when
+          - [ ] The production smoke passes again, and this incident is closed."
