@@ -67,3 +67,25 @@ Once branch protection is set up on `main` (it is applied after this repository'
 - `AURORE_AUTH_TOKEN` is set in Coolify from the vault and read at request time; it protects every route except `/health` and `/api/health`. It is never committed; `.env.example` keeps an empty placeholder.
 - `.github/workflows/smoke.yml` runs after a successful `ci` on `main`, checks `/health` and `/api/me` with `tests/acceptance/3/prod.sh`, and opens an `incident:` issue on failure.
 - Preview per PR: none. The deployment itself is done after review, not from this repository.
+
+## Règles et application
+
+| Règle | Ce qui l'applique |
+|---|---|
+| Branches `feat/`, `fix/`, `chore/` et Conventional Commits | texte |
+| Labels `type:`, `priority:`, `status:`, `needs: decision` | texte |
+| Modèle de PR Why / What changes / How to verify / Watch out for | texte (modèle dans `CONTRIBUTING.md`) |
+| Tests à côté du code, jamais modifiés | `guards`, étape « Locked tests » |
+| PR de 400 lignes maximum, tests exclus | `guards`, étape « Size » |
+| Une migration fusionnée ne s'édite jamais | `CODEOWNERS` et revue |
+| Le contrat santé passe par les dossiers protégés | ESLint (`eslint.config.mjs`) et `CODEOWNERS` |
+| Aucune donnée de santé réelle ni secret dans le dépôt | `.gitignore`, fixtures synthétiques et revue |
+| Ne jamais journaliser de valeur de santé | texte (revue ; ESLint limite `console` aux dossiers protégés) |
+| Zones protégées : approbation du propriétaire | `CODEOWNERS` et protection de branche |
+| Ne jamais lire ni committer `.env` | texte (revue) |
+| L'app iOS ne se construit pas par les agents | texte (la CI ne la construit pas) |
+| `ci`, `guards` et `review` sont requis ; approbation du propriétaire sur zone protégée | workflows `ci` et `guards`, check run `review`, protection de branche |
+| Fusion en squash uniquement | réglage du dépôt et App jstack |
+| `ci` fait typecheck, lint, tests et build serveur | workflow `ci` |
+| `smoke` vérifie la production après un `ci` vert sur `main` | workflow `smoke` |
+| Chaque ticket ouvert porte une condition Done when vérifiable sans demander au propriétaire | texte (suivi des issues) |
