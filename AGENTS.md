@@ -76,7 +76,7 @@ Once branch protection is set up on `main` (it is applied after this repository'
 | Labels `type:`, `priority:`, `status:`, `needs: decision` | texte |
 | Modèle de PR Why / What changes / How to verify / Watch out for | texte (modèle dans `CONTRIBUTING.md`) |
 | Tests à côté du code, jamais modifiés | `guards`, étape « Locked tests » |
-| PR de 400 lignes maximum, tests exclus | `guards`, étape « Size » |
+| PR de 400 lignes maximum, tests exclus | `guards`, étape « Size » (exclut aussi `pnpm-lock.yaml`) |
 | Une migration fusionnée ne s'édite jamais | `CODEOWNERS` et revue |
 | Le contrat santé passe par les dossiers protégés | ESLint (`eslint.config.mjs`) et `CODEOWNERS` |
 | Aucune donnée de santé réelle ni secret dans le dépôt | `.gitignore`, fixtures synthétiques et revue |
@@ -88,4 +88,4 @@ Once branch protection is set up on `main` (it is applied after this repository'
 | Fusion en squash uniquement | réglage du dépôt et App jstack |
 | `ci` fait typecheck, lint, tests et build serveur | workflow `ci` |
 | `smoke` vérifie la production après un `ci` vert sur `main` | workflow `smoke` |
-| Chaque ticket ouvert porte une condition Done when vérifiable sans demander au propriétaire | texte (suivi des issues) |
+| Chaque ticket ouvert porte une condition Done when vérifiable sans demander au propriétaire | templates d'issue (`.github/ISSUE_TEMPLATE/`) et suivi des issues |
