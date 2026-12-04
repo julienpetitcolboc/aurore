@@ -7,13 +7,13 @@ export default function App() {
     <View style={styles.container}>
       <Text style={styles.title}>{todayTitle}</Text>
       <Text style={styles.emptyState}>{todayEmptyState}</Text>
-      <StatusBar style="auto" />
+      <StatusBar style="dark" />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, paddingHorizontal: 24, paddingTop: 96 },
+  container: { flex: 1, paddingHorizontal: 24, paddingTop: 96, backgroundColor: '#fff' },
   title: { fontSize: 34, fontWeight: 'bold' },
   emptyState: { marginTop: 12, fontSize: 16, color: '#666' },
 });
