@@ -6,6 +6,7 @@
   "scripts": {
     "start": "expo start --dev-client",
     "ios": "expo run:ios",
+    "ios:device": "expo run:ios --device",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
